@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Marginalia",
+  "version": "1.2.0",
+  "description": "Highlight and annotate websites and PDFs, synced with your Chrome profile.",
+  "minimum_chrome_version": "125",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtKS09SLeFDjx/eyNVE6/aN0Kz0cf3xPLEewwZhrlEUrmNNqKGyxFHWRwPEDxJYWH4qjK/mRp8OfkkC+0F01As7LrNd5jsw9tvd178TNkdM4wUhc9Cn94FOZT8bmrRDORHijxNa+7JPoETFYpqSVzAtpDh8uxgMOw/j1lzFr1pwyDeEwmg+H3mv0W2if3ca0bam32Az0/5AevJWOdf1VZnu7YbptgFtDSvDmvV2P3oVpenDrPUOEZwXTGDxWNaiWozQCMKY9//WYnARTDqnSKtqJYtB4i3zW2c6DQIO37xMu13jDmg4AIHG52/FkXhkN3X87JAQJD5C1IzCJbkIfi0wIDAQAB",
+  "permissions": ["storage", "unlimitedStorage", "sidePanel"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Open Marginalia" },
+  "side_panel": { "default_path": "panel.html" },
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "js": ["store.js", "anchor.js", "ui.js", "content.js"],
+    "css": ["content.css"]
+  }],
+  "commands": {
+    "highlight": { "suggested_key": { "default": "Alt+H" }, "description": "Highlight or unhighlight the selected text" },
+    "note": { "suggested_key": { "default": "Alt+N" }, "description": "Highlight the selected text and add a note" },
+    "colour": { "suggested_key": { "default": "Alt+C" }, "description": "Change the colour of the current highlight" }
+  },
+  "content_security_policy": { "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'" }
+}

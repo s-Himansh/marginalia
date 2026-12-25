@@ -1,0 +1,31 @@
+html, body { height: 100%; margin: 0 }
+body { display: flex; flex-direction: column; font: 14px/1.4 system-ui, sans-serif; background: #d9d5cc; color: #23201c }
+header { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: #23201c; color: #fff }
+header button { font: inherit; color: inherit; background: #ffffff1c; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer }
+header button:hover { background: #ffffff33 }
+header button:focus-visible { outline: 2px solid #ffe45c; outline-offset: 1px }
+header button[aria-pressed=true] { background: #ffe45c; color: #23201c }
+#name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#tools { display: flex; gap: 6px }
+[hidden] { display: none !important }
+main { flex: 1; position: relative }
+#container { position: absolute; inset: 0; overflow: auto }
+#message { position: absolute; inset: 35% 10% auto; margin: 0; text-align: center; font-size: 17px; pointer-events: none }
+.page { margin: 12px auto !important }
+
+.highlights, .marks { position: absolute; inset: 0; pointer-events: none }
+.highlights { mix-blend-mode: multiply }
+.highlights div { position: absolute }
+.highlights .noted { border-bottom: 2px dotted #7a4b00; box-sizing: border-box }
+.marks { z-index: 5 }
+.marks svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.marks path { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: stroke; cursor: pointer }
+.marks [role=button] { position: absolute; pointer-events: auto; cursor: move; touch-action: none; user-select: none }
+.marks .text { white-space: pre; font-family: Helvetica, Arial, sans-serif; line-height: 1.2 }
+.marks .text:empty::before { content: 'Text'; opacity: .45 }
+.marks .pin { width: 20px; height: 20px; border-radius: 10px 10px 10px 2px; border: 1.5px solid #23201c; box-sizing: border-box }
+.marks :focus-visible { outline: 2px solid #1d4ed8 }
+[data-tool=text] .page, [data-tool=note] .page { cursor: crosshair }
+[data-tool=draw] .page { cursor: crosshair; touch-action: none }
+:is([data-tool=text], [data-tool=note], [data-tool=draw]) .textLayer { pointer-events: none }
+[data-tool=draw] .marks * { pointer-events: none !important }

@@ -1,0 +1,14 @@
+{
+  "name": "marginalia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "vendor": "sh vendor.sh",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "playwright": "1.60"
+  }
+}

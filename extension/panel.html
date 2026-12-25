@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Marginalia</title>
+  <style>
+    :root { color-scheme: light dark; --line: light-dark(#ddd8cc, #45403a); --soft: light-dark(#6d665b, #aba396) }
+    body { margin: 0; padding: 12px; font: 14px/1.45 system-ui, sans-serif; background: light-dark(#fbf9f4, #23201c); color: light-dark(#23201c, #f3efe6) }
+    button { font: inherit; color: inherit; background: none; border: 0; border-radius: 5px; padding: 4px 8px; cursor: pointer; text-align: left }
+    button:hover { background: light-dark(#0000000d, #ffffff14) }
+    button:focus-visible { outline: 2px solid #c99a00 }
+    #import { width: 100%; text-align: center; padding: 9px; background: #ffe45c; color: #23201c; font-weight: 600 }
+    #usage, .empty { color: var(--soft); font-size: 12px }
+    section { border-top: 1px solid var(--line); padding: 8px 0 }
+    .row { display: flex; align-items: start }
+    .row > :first-child { flex: 1; min-width: 0; overflow-wrap: anywhere }
+    .title { font-weight: 600 }
+    .quote { display: block; border-left: 4px solid; padding-left: 8px }
+    .note { display: block; padding: 3px 0 0 12px; color: var(--soft); white-space: pre-wrap }
+    .unsynced { color: light-dark(#a33a00, #ffab73); font-size: 12px; padding-left: 12px }
+  </style>
+</head>
+<body>
+  <button id="import">Import PDF</button>
+  <p id="usage"></p>
+  <div id="list"></div>
+  <script src="store.js"></script>
+  <script src="files.js"></script>
+  <script src="ui.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

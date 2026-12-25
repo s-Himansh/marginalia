@@ -1,0 +1,6 @@
+::highlight(marginalia-0) { background-color: #ffe45c; color: #111; }
+::highlight(marginalia-1) { background-color: #a6ec9b; color: #111; }
+::highlight(marginalia-2) { background-color: #9fd3ff; color: #111; }
+::highlight(marginalia-3) { background-color: #ffb3d1; color: #111; }
+::highlight(marginalia-4) { background-color: #ffc078; color: #111; }
+::highlight(marginalia-note) { text-decoration: underline 2px dotted #7a4b00; }

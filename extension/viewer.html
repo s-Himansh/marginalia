@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Marginalia PDF</title>
+  <link rel="stylesheet" href="vendor/pdf_viewer.css">
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <header>
+    <button id="import">Import PDF</button>
+    <span id="name"></span>
+    <div id="tools" role="group" aria-label="Tools" hidden>
+      <button data-tool="select" aria-pressed="true">Select</button>
+      <button data-tool="text" aria-pressed="false">Text</button>
+      <button data-tool="note" aria-pressed="false">Note</button>
+      <button data-tool="draw" aria-pressed="false">Draw</button>
+      <button id="out" aria-label="Zoom out">−</button>
+      <button id="in" aria-label="Zoom in">+</button>
+      <button id="export">Export copy</button>
+    </div>
+    <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+  </header>
+  <main>
+    <div id="container"><div id="viewer" class="pdfViewer"></div></div>
+    <p id="message"></p>
+  </main>
+  <script src="store.js"></script>
+  <script src="files.js"></script>
+  <script src="ui.js"></script>
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>
